@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"ReentrancyGuard.sol": "ReentrancyGuard"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"ReentrancyGuard.sol": {
+			"keccak256": "0x765bfe74ea63c41a6e96bdd59f22b924e058cacbcf8d3325e549613ef53ab39c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://18d8f468f48c39c314b219e4bce709a9b1a3c623869016d5e82c5f8025ace799",
+				"dweb:/ipfs/QmRZYRWHb41kCUUSLe3Zzm6ZKJFn9xu3TyWztAEwDgU8TU"
+			]
+		}
+	},
+	"version": 1
+}

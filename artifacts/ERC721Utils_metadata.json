@@ -1,0 +1,62 @@
+{
+	"compiler": {
+		"version": "0.8.26+commit.8a97fa7a"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "Library that provide common ERC-721 utility functions: https://eips.ethereum.org/EIPS/eip-721[ERC-721].",
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"HydroLedger/ERC721Utils.sol": "ERC721Utils"
+		},
+		"evmVersion": "cancun",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"HydroLedger/ERC721Utils.sol": {
+			"keccak256": "0xf34385ce0870615070a543de364a335162da2796fd8f7eca7937dc556d0926e6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ac733100aa57e1453a7a0213511c3135aa1d244a6ce06071f42e5f3d4635e5ff",
+				"dweb:/ipfs/QmTYQe5kgHdTm3uGzu5QeuKjaUKUEmg3QE2uWrHyPoQQLF"
+			]
+		},
+		"HydroLedger/IERC721Errors.sol": {
+			"keccak256": "0x5bfc4059543fcb6856025c006234f7e017facc2ea6908b4859925d62b8fd6a36",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d716d7d20ec667e8fcb6fdbad8de9f7f60cd494654e33daee23d2591d046ce09",
+				"dweb:/ipfs/QmZUKDqv92nw2wpzag9Zk5CRd2eEmmeNEWGs53P1m6bQ1U"
+			]
+		},
+		"HydroLedger/IERC721Receiver.sol": {
+			"keccak256": "0x1e4518a811381e4039b270506a35ce4a20b3c5d4146b22ef8da70aff3547086f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://363fdfa4d3a20a0f9f0e91388221b95aec8a1a5e6012a53adce465bea6731b9f",
+				"dweb:/ipfs/QmcVaHkhy8DgeLazxioobwVJDxkDgYUidqdKtEmLvNfLn4"
+			]
+		}
+	},
+	"version": 1
+}

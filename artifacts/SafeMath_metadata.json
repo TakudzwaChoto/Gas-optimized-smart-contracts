@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.26+commit.8a97fa7a"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"HydroLedger/SafeMath.sol": "SafeMath"
+		},
+		"evmVersion": "cancun",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"HydroLedger/SafeMath.sol": {
+			"keccak256": "0x253c68c23f6325796c6ad2db0d0398774e1e71a0be0fc0e268d6f164eb59ac83",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e822af18ee68230530ee6572a8456e1cd95b1c404bfe6d027e5ef2f1b6563e77",
+				"dweb:/ipfs/Qmee537DZkX2ft4g3oiuYg6nMhU76mHjt6ionih1ba6HwJ"
+			]
+		}
+	},
+	"version": 1
+}

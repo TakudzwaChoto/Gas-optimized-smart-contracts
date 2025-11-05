@@ -1,0 +1,104 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "length",
+						"type": "uint256"
+					}
+				],
+				"name": "StringsInsufficientHexLength",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "StringsInvalidAddressFormat",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "StringsInvalidChar",
+				"type": "error"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Strings.sol": "Strings"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Math.sol": {
+			"keccak256": "0x06a76844e64f25cba422c8c1ae2a90af2c8d68fb7bab8a0fc18dafe3e2c62966",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ef6ff214f9fddb3bb3347c14914d72d4ed579a7ef4781206b275e090a04b0dc0",
+				"dweb:/ipfs/QmcCXB3Z8vV2uLxe4bMssntQwy4tYTvGy8L213azPW9N9H"
+			]
+		},
+		"Panic.sol": {
+			"keccak256": "0xabcae834480ee930024641b597ccf7c829158095c29f95498aab0686e3218bcb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ec20f92602bb3a5c5a1fdad239f6662f5348e71b8604b168ce3333123210f742",
+				"dweb:/ipfs/QmcwNC6Y6onAAyC5N8RZiYogLckPYtkHavTtPCM3Sxj88X"
+			]
+		},
+		"SafeCast.sol": {
+			"keccak256": "0xfe12f0f27e67d837900b6e02ea1d2dcfdba391fd75ab24dfa59215c7b832f8b1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1e93aa9041af7f46d4430de405cfd2c38edcfa7abd7ac669dfb8cc0e53124a44",
+				"dweb:/ipfs/QmRmNqd7jb78M9LMhe6dukcAfywFHzL6CQ1iqbzoHEwqqH"
+			]
+		},
+		"SignedMath.sol": {
+			"keccak256": "0x2f6e6abe22992f750be9525c998ebcf8ff2377ff5cb86d8e4cea212de03567ce",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0b207cbf0fd7bebbe19b4d45823536c527e076259cf4f55b579c68c319a4fba1",
+				"dweb:/ipfs/QmaRQJVHhwBEvJVQq6b43dXHoWw7G7F3HanEK2nQfjGmsY"
+			]
+		},
+		"Strings.sol": {
+			"keccak256": "0x4effc391ac4f0ad7cf2eca5ce8b6a9ce91df12845d2d3cf0674190f5f5edb173",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://04895290978d0669dd9abdf684f086f6791efe0be7e2f4a93d32713c35c31130",
+				"dweb:/ipfs/Qma262LxUwao9LXYpXzjPsXbmYRT2TBjLyRrV2pnSDRrXW"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,62 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "Standard math utilities missing in the Solidity language.",
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Math.sol": "Math"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Math.sol": {
+			"keccak256": "0x440838da8c6223f3500f93b36141c1c2e1a3a5472efdff2292cabe784e7b4f2c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c7dd28e9467c955452ac5d6e057f5c98e4961c3501a1836747adb46306bf0a44",
+				"dweb:/ipfs/QmSsWLQyinMnQhWKxGtPRq7N1W2ESbqKtRxABd55Ue3p33"
+			]
+		},
+		"Panic.sol": {
+			"keccak256": "0xabcae834480ee930024641b597ccf7c829158095c29f95498aab0686e3218bcb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ec20f92602bb3a5c5a1fdad239f6662f5348e71b8604b168ce3333123210f742",
+				"dweb:/ipfs/QmcwNC6Y6onAAyC5N8RZiYogLckPYtkHavTtPCM3Sxj88X"
+			]
+		},
+		"SafeCast.sol": {
+			"keccak256": "0xfe12f0f27e67d837900b6e02ea1d2dcfdba391fd75ab24dfa59215c7b832f8b1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1e93aa9041af7f46d4430de405cfd2c38edcfa7abd7ac669dfb8cc0e53124a44",
+				"dweb:/ipfs/QmRmNqd7jb78M9LMhe6dukcAfywFHzL6CQ1iqbzoHEwqqH"
+			]
+		}
+	},
+	"version": 1
+}

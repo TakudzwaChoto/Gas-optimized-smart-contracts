@@ -1,0 +1,73 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "interfaceId",
+						"type": "bytes4"
+					}
+				],
+				"name": "supportsInterface",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"ERC165.sol": "ERC165"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"ERC165.sol": {
+			"keccak256": "0xfcf33a7e09e987909a1204729511cf29336de78b38adb1d63ed009b8e72ad415",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f18a0873e17ff486196a6e7e0712891cbfa6325d13526a980426de64710f63f4",
+				"dweb:/ipfs/QmSbMaqn3kFAaEDHHZxdXdbHgFe99M5VUmuAdE3PSfQxy2"
+			]
+		},
+		"IERC165.sol": {
+			"keccak256": "0xbff31bba598ddbc43ac3b7897898acd109582a36f00ee1f766f53078111bb303",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e688d203b4c0a15a1aa58f1089e4f891f8b35c24d6512e682025cb78c40a7b85",
+				"dweb:/ipfs/QmV2zfyi4rKoxskYvgx4So5jbhLEUwvtnJ5myEChgopAg6"
+			]
+		}
+	},
+	"version": 1
+}

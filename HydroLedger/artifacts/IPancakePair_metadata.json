@@ -1,0 +1,260 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "approve",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "balanceOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getReserves",
+				"outputs": [
+					{
+						"internalType": "uint112",
+						"name": "reserve0",
+						"type": "uint112"
+					},
+					{
+						"internalType": "uint112",
+						"name": "reserve1",
+						"type": "uint112"
+					},
+					{
+						"internalType": "uint32",
+						"name": "blockTimestampLast",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token0",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token1",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "transferFrom",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"HydroToken.sol": "IPancakePair"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Context.sol": {
+			"keccak256": "0x9aa9a27a927b85bf424b50c50235a81616742a16cb12cbe28cc71cbf00186b67",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a6833bee9a8c9fb8961bc9b088dc9edfced578d61693121a5b9495805ff527d0",
+				"dweb:/ipfs/Qma68EvaX167dWP3i22pPD5uQLaYr7WWPLG79b5Z5ezrt8"
+			]
+		},
+		"ERC20.sol": {
+			"keccak256": "0x9b6a64f74d09177c91fe36c5d103752d08a5274122d1de1e6f1767c509a415f2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a1a40de0b4110e1d9b457790af7a9ee9643966e5e8c6d3ae2bd8f5caa9a1ea63",
+				"dweb:/ipfs/QmYyrGN53aGDr7YJGDNLZceQ5hGnrjSm9Q6zjoN3mqhe9h"
+			]
+		},
+		"HydroToken.sol": {
+			"keccak256": "0x0056d1aa908b9b272a7c4085ad9387c39d774c882cc30770e88b34b614c93a8b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://258c53900f55aca5abf6b8fc6a6eab4d677d5d94619ef397a1aa3fc356b4c23e",
+				"dweb:/ipfs/QmcP7hKrdpX1nwDBs9APiv69d2f2YFB2KSRA2sL1WiSbo4"
+			]
+		},
+		"IERC20.sol": {
+			"keccak256": "0xfb5874f3e9095d0cf7ca2e14cc9979bbe2a2a6fa1735e6ae9af5cfdcc585ace7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e41f7fa6dfa1a4290a84c77d96984dc3f41b8890a79e1d96372bfd4aeb9e69c5",
+				"dweb:/ipfs/QmawKffdwakGBaCHWsUb7re5MofXUX6hXjRc6KX3NAuMDd"
+			]
+		},
+		"IERC20Errors.sol": {
+			"keccak256": "0xaf7b7fb77de5541c0a9d3bd8ed02a8e34c504699b459b9c278fd05eb8a1999d9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://aa0dc09d4290e1eb8feb68e7b6744e854ff4bcaa082910d9820fe615cb79b4b5",
+				"dweb:/ipfs/Qmf86GCA3HHpydSn5z9UoY5fDyBKyHtaHv3gqzNhdkTJFc"
+			]
+		},
+		"IERC20Metadata.sol": {
+			"keccak256": "0x212e7490d0def112ab7e14924e700ff3cba12f2f787550cf2e2a3ae3009462f2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://72e72e76364fff29122f93219598fd85b38cff33ac813c3351147f5c72ad7423",
+				"dweb:/ipfs/QmaTdZvoz5tvQpppr4auAXfVqiuxUwe9DEsHgZLgwTX84W"
+			]
+		},
+		"IPancakeFactory.sol": {
+			"keccak256": "0xceb478b7bd20ca063f14c45786e13fb72e12a9b139a23709474d3e98a94dd168",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9502bb4876f73af68ab47d851c9160935cd025bc2f1619dce28ccb789934884c",
+				"dweb:/ipfs/QmdFnarKnmv5K14gsxMAWSor477pVEuTJyJPo3v34N1RV5"
+			]
+		},
+		"IPancakeRouter01.sol": {
+			"keccak256": "0xfedf54f10804a924febf838890c7569eddd83de476fe6e7161e986c89fbb39a3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://49b437cdf75d58af7e38eef39c171a6d20a26c3e23356b556b09d4d609b0cfca",
+				"dweb:/ipfs/QmTwjCZBQHT8U6QcYN6MuxY7Fa99giFyZqUYWSbCTrbEam"
+			]
+		},
+		"IPancakeRouter02.sol": {
+			"keccak256": "0xa85158a09527b0d486f532dfad0a318719f930cfecf0ee53e3b19f4701acadc0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://660a42d69ab853d4563a779b17cfb25f0fcc010abf4824fb856768808ff726e8",
+				"dweb:/ipfs/QmQFb66CMffMJ2yKiuzTmhoDCa1eStFmpBfDBq8iCsbKQB"
+			]
+		},
+		"Ownable.sol": {
+			"keccak256": "0xf8972da413cfff065982ebe357cd59cbe355bdc74f9cd3b0e4335732641f4a2d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://63734f9e7346bbff8d6cdf8fff668850ba32f7b3a9939ac2f678cdb6594210cf",
+				"dweb:/ipfs/QmRbqLC3yEphY66gCUJprkkeEdhEnZ7AA9ExuSQDfXToMG"
+			]
+		},
+		"ReentrancyGuard.sol": {
+			"keccak256": "0x765bfe74ea63c41a6e96bdd59f22b924e058cacbcf8d3325e549613ef53ab39c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://18d8f468f48c39c314b219e4bce709a9b1a3c623869016d5e82c5f8025ace799",
+				"dweb:/ipfs/QmRZYRWHb41kCUUSLe3Zzm6ZKJFn9xu3TyWztAEwDgU8TU"
+			]
+		}
+	},
+	"version": 1
+}

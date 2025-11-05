@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.26+commit.8a97fa7a"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"HydroLedger/HydroToken.sol": "TokenDSM"
+		},
+		"evmVersion": "cancun",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"HydroLedger/HydroToken.sol": {
+			"keccak256": "0x35a57ea33caed36f83ce48b3228c7110425be44f4658746bcb7287ac4bdc04e3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://69d7d24fa26be545591c2c7595dad339607dc5fa9a79c38e4c21a6212105ae53",
+				"dweb:/ipfs/QmUHV7E3k3JdrUxwnvvDRKj61gyQH1r3mqhjZuuzwJf57G"
+			]
+		}
+	},
+	"version": 1
+}

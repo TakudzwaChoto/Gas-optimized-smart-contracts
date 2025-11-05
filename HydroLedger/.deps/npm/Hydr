@@ -1,0 +1,235 @@
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fetchChunk = exports.writeChunks = exports.getHeaderInfo = exports.setUserAgent = exports.downloader = exports.start = void 0;
+const promises_1 = __importDefault(require("fs/promises"));
+const path_1 = __importDefault(require("path"));
+const events_1 = require("events");
+const axios_1 = __importDefault(require("axios"));
+const mime_types_1 = __importDefault(require("mime-types"));
+const cli_progress_1 = __importDefault(require("cli-progress"));
+axios_1.default.defaults.headers['user-agent'] = 'hydr/1.0';
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function setUserAgent(userAgent) {
+    axios_1.default.defaults.headers['user-agent'] = userAgent;
+}
+exports.setUserAgent = setUserAgent;
+function fetchChunk(url, byteStart, byteEnd, timeout = 0) {
+    return __awaiter(this, void 0, void 0, function* () {
+        return yield axios_1.default.get(url, {
+            headers: {
+                range: `bytes=${byteStart}-${byteEnd}`
+            },
+            responseType: 'stream',
+            timeout
+        });
+    });
+}
+exports.fetchChunk = fetchChunk;
+function fetchChunkUntil(url, byteStart, byteEnd, timeout = 0, maxRetries) {
+    return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+        let retries = 0;
+        while (retries < maxRetries) {
+            if (retries > 0) {
+                console.log('! attempt', retries, 'of', maxRetries, `@ ${byteStart}-${byteEnd} ...`);
+            }
+            try {
+                const response = yield fetchChunk(url, byteStart, byteEnd, timeout);
+                resolve(response);
+                break;
+            }
+            catch (e) { }
+            retries++;
+            yield sleep(100);
+        }
+        reject();
+    }));
+}
+function writeChunks(fileName, buffer) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const fd = yield promises_1.default.open(fileName, 'w+');
+        for (let k in buffer) {
+            yield fd.write(buffer[k]);
+        }
+        yield fd.close();
+    });
+}
+exports.writeChunks = writeChunks;
+function getHeaderInfo(url) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const info = {
+            connected: false,
+            fileBytes: 0,
+            fileMime: '',
+            supportRanges: false,
+            withHead: false,
+            url
+        };
+        try {
+            console.log('fetching information (1) ... ');
+            let res = yield axios_1.default.head(url);
+            info.connected = true;
+            if (res.headers['content-length']) {
+                info.fileBytes = parseInt(res.headers['content-length']);
+            }
+            if (res.headers['accept-ranges']) {
+                info.fileMime = res.headers['content-type'];
+                info.supportRanges = (res.headers['accept-ranges'] == 'bytes');
+                info.withHead = true;
+            }
+        }
+        catch (e) {
+            if (e.response) {
+                console.log('^ server returned code:', e.response.status);
+            }
+            else {
+                info.connected = false;
+                console.log('^ failed:', e.message);
+            }
+        }
+        try {
+            console.log('fetching information (2) ... ');
+            let res = yield axios_1.default.get(url, {
+                headers: {
+                    range: 'bytes=0-0'
+                }
+            });
+            info.connected = true;
+            info.fileMime = res.headers['content-type'];
+            if (res.headers['content-range']) {
+                info.fileBytes = parseInt(res.headers['content-range'].replace('bytes 0-0/', ''));
+                info.supportRanges = (parseInt(res.headers['content-length']) == 1);
+            }
+        }
+        catch (e) {
+            if (e.response) {
+                console.log('^ server returned code:', e.response.status);
+            }
+            else {
+                info.connected = false;
+                console.log('^ failed:', e.message);
+            }
+        }
+        return info;
+    });
+}
+exports.getHeaderInfo = getHeaderInfo;
+function downloader(info, chunks, delay, chunkTimeout, maxRetries) {
+    let resolves = (v) => { };
+    let rejects = (v) => { };
+    const emitter = new events_1.EventEmitter();
+    const promise = new Promise((resolve, reject) => {
+        resolves = resolve;
+        rejects = reject;
+    });
+    promise.on = emitter.on;
+    promise.emit = emitter.emit;
+    (() => __awaiter(this, void 0, void 0, function* () {
+        const bytesPerChunk = Math.floor(info.fileBytes / chunks);
+        const lastChunkOffset = info.fileBytes % chunks;
+        const chunkBuffers = new Array(chunks);
+        const waiting = new Array(chunks);
+        for (let i = 0; i < chunks; i++) {
+            let j = (i + 1);
+            const byteOffset = (j == chunks) ? lastChunkOffset : 0;
+            const byteStart = bytesPerChunk * i;
+            const byteEnd = byteOffset + (bytesPerChunk * j) - 1;
+            if (typeof delay != 'undefined') {
+                yield sleep(delay);
+            }
+            promise.emit('start', i);
+            waiting.push(new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+                try {
+                    const { data, headers } = ((maxRetries) ?
+                        yield fetchChunkUntil(info.url, byteStart, byteEnd, chunkTimeout, maxRetries) :
+                        yield fetchChunk(info.url, byteStart, byteEnd, chunkTimeout));
+                    if (headers['content-length'] != (bytesPerChunk + byteOffset)) {
+                        console.log('\n^ chunk size mismatch!, got:', headers['content-length'], '@', `${byteStart}-${byteEnd}`);
+                    }
+                    let buffers = [];
+                    data.on('data', (c) => {
+                        buffers.push(c);
+                        promise.emit('data', i, c.length);
+                    });
+                    data.on('end', () => {
+                        chunkBuffers[i] = Buffer.concat(buffers);
+                        promise.emit('end', i, chunkBuffers[i].length);
+                        resolve();
+                    });
+                    data.on('error', () => {
+                        console.log('\n^ stream error', `@ ${byteStart}-${byteEnd}`);
+                    });
+                }
+                catch (e) {
+                    console.log('\n^ http error', `@ ${byteStart}-${byteEnd}`);
+                }
+            })));
+        }
+        yield Promise.all(waiting);
+        resolves(chunkBuffers);
+    }))();
+    return promise;
+}
+exports.downloader = downloader;
+function start(url, chunks, destFile, delay, chunkTimeout, maxRetries) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const multibar = new cli_progress_1.default.MultiBar({
+            format: ' <{chunk}> {bar} | {value}/{total} ({percentage}%, eta={eta}s)',
+            clearOnComplete: false,
+            hideCursor: false
+        }, cli_progress_1.default.Presets.legacy);
+        console.time('time elapsed');
+        const info = yield getHeaderInfo(url);
+        if (!info.connected) {
+            console.log('');
+            return;
+        }
+        if (!info.supportRanges && chunks > 1) {
+            console.log('^ server is not support ranges (use -c 1 instead)\n');
+            return;
+        }
+        console.log('\nfile mime:', info.fileMime);
+        console.log('bytes:', info.fileBytes, ' ranges:', info.supportRanges, ' head:', info.withHead);
+        const chunkBar = multibar.create(chunks, 0, { chunk: '###' });
+        const totalBar = multibar.create(info.fileBytes, 0, { chunk: '###' });
+        const chunkBuffers = yield downloader(info, chunks, delay, chunkTimeout, maxRetries)
+            .on('data', (chunkNo, received) => totalBar.increment(received))
+            .on('end', () => chunkBar.increment(1));
+        multibar.stop();
+        if (typeof destFile != 'string') {
+            let fUrl = new URL(url);
+            let fBasename = path_1.default.basename(fUrl.pathname);
+            if (fBasename.length > 0) {
+                destFile = decodeURIComponent(fBasename);
+            }
+            else {
+                let ext = mime_types_1.default.extension(info.fileMime);
+                destFile = `dl-${fUrl.hostname.split('.').join('_')}-${Math.floor(new Date().getTime() / 1000)}.${ext || '.bin'}`;
+            }
+        }
+        if (info.fileBytes > 2147483647) {
+            console.log('\nwriting chunks into file:', destFile, '...');
+            yield writeChunks(destFile, chunkBuffers);
+        }
+        else {
+            console.log('\nwriting to file:', destFile, '...');
+            const fileBuffer = Buffer.concat(chunkBuffers, info.fileBytes);
+            yield promises_1.default.writeFile(destFile, fileBuffer);
+        }
+        console.log('');
+        console.timeEnd('time elapsed');
+        console.log('');
+    });
+}
+exports.start = start;

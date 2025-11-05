@@ -1,0 +1,54 @@
+{
+	"compiler": {
+		"version": "0.8.26+commit.8a97fa7a"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "Standard signed math utilities missing in the Solidity language.",
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"HydroLedger/SignedMath.sol": "SignedMath"
+		},
+		"evmVersion": "cancun",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"HydroLedger/SafeCast.sol": {
+			"keccak256": "0xfe12f0f27e67d837900b6e02ea1d2dcfdba391fd75ab24dfa59215c7b832f8b1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1e93aa9041af7f46d4430de405cfd2c38edcfa7abd7ac669dfb8cc0e53124a44",
+				"dweb:/ipfs/QmRmNqd7jb78M9LMhe6dukcAfywFHzL6CQ1iqbzoHEwqqH"
+			]
+		},
+		"HydroLedger/SignedMath.sol": {
+			"keccak256": "0x2f6e6abe22992f750be9525c998ebcf8ff2377ff5cb86d8e4cea212de03567ce",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0b207cbf0fd7bebbe19b4d45823536c527e076259cf4f55b579c68c319a4fba1",
+				"dweb:/ipfs/QmaRQJVHhwBEvJVQq6b43dXHoWw7G7F3HanEK2nQfjGmsY"
+			]
+		}
+	},
+	"version": 1
+}
